@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Solicitud de Cotización — GADOCAVIAGX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    /* ============================================================
+       CONFIGURACIÓN VISUAL — Cambia colores aquí si lo necesitas
+       ============================================================ */
+    :root {
+      --accent:        #00C2FF;
+      --accent-dark:   #0096CC;
+      --accent-glow:   rgba(0, 194, 255, 0.18);
+      --accent-subtle: rgba(0, 194, 255, 0.07);
+      --bg:            #080C14;
+      --bg-card:       rgba(255,255,255,0.032);
+      --bg-card-h:     rgba(255,255,255,0.055);
+      --bg-input:      rgba(255,255,255,0.055);
+      --bg-input-f:    rgba(255,255,255,0.09);
+      --border:        rgba(255,255,255,0.07);
+      --border-m:      rgba(255,255,255,0.12);
+      --border-s:      rgba(255,255,255,0.20);
+      --txt:           #EEF2F8;
+      --txt2:          #8A9BB5;
+      --txt3:          #4E5F78;
+      --green:         #10D98A;
+      --yellow:        #FFCA28;
+      --red:           #FF5252;
+      --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-xl: 22px; --r-2xl: 28px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html, body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Fondo animado ── */
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 55% at 20% 10%, rgba(0,194,255,0.09) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,80,160,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 35% at 60% 0%, rgba(0,194,255,0.05) 0%, transparent 50%),
+        var(--bg);
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+    .orb-1 {
+      width: 650px; height: 650px; top: -180px; left: -120px;
+      background: radial-gradient(circle, rgba(0,194,255,0.20) 0%, transparent 65%);
+      animation: o1 22s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 500px; height: 500px; bottom: -80px; right: -160px;
+      background: radial-gradient(circle, rgba(0,80,200,0.18) 0%, transparent 65%);
+      animation: o2 28s ease-in-out infinite;
+    }
+    @keyframes o1 { 0%,100%{transform:translate(0,0)} 40%{transform:translate(70px,80px)} 70%{transform:translate(-30px,110px)} }
+    @keyframes o2 { 0%,100%{transform:translate(0,0)} 35%{transform:translate(-50px,-70px)} 70%{transform:translate(40px,-30px)} }
+
+    /* Grid sutil */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,194,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,194,255,0.025) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, black 20%, transparent 70%);
+    }
+
+    /* ── Layout ── */
+    .wrap { max-width: 700px; margin: 0 auto; padding: 28px 20px 60px; position: relative; z-index: 2; }
+
+    /* ── Header ── */
+    .header {
+      text-align: center; padding: 52px 32px 44px;
+      background: var(--bg-card);
+      backdrop-filter: blur(60px) saturate(140%);
+      -webkit-backdrop-filter: blur(60px) saturate(140%);
+      border-radius: var(--r-2xl);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    .header::before {
+      content: '';
+      position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent) 40%, rgba(0,194,255,0.6) 50%, var(--accent) 60%, transparent);
+    }
+    .header-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--accent-subtle); border: 1px solid rgba(0,194,255,0.25);
+      border-radius: 50px; padding: 5px 16px; font-size: 0.75rem;
+      color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 600; margin-bottom: 20px;
+    }
+    .header-badge::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .logo-placeholder {
+      width: 72px; height: 72px; border-radius: var(--r-lg);
+      background: linear-gradient(135deg, var(--accent-subtle), rgba(0,80,160,0.2));
+      border: 1px solid rgba(0,194,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--txt); margin-bottom: 12px; line-height: 1.15;
+    }
+    .header h1 span { color: var(--accent); }
+    .header p {
+      font-size: 1rem; color: var(--txt2); max-width: 500px;
+      margin: 0 auto 28px; line-height: 1.75;
+    }
+
+    /* ── Botón primario ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #060C14; padding: 15px 42px; border: none; border-radius: 50px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; letter-spacing: 0.01em;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 0 40px rgba(0,194,255,0.25), 0 4px 20px rgba(0,0,0,0.4);
+      width: 100%; margin-top: 24px; position: relative; overflow: hidden;
+    }
+    .btn::before {
+      content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      transition: left 0.55s cubic-bezier(0.16,1,0.3,1);
+    }
+    .btn:hover::before { left:100%; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(0,194,255,0.35), 0 12px 40px rgba(0,0,0,0.5); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { background: #2A3548; color: var(--txt3); cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn svg { flex-shrink: 0; }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      background: var(--bg-card); backdrop-filter: blur(30px);
+      border-radius: var(--r-xl); padding: 18px 22px;
+      margin-bottom: 24px; border: 1px solid var(--border);
+    }
+    .progress-info { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .progress-label { font-size: 0.8rem; color: var(--txt3); font-weight: 500; }
+    .progress-pct { font-size: 0.8rem; color: var(--accent); font-weight: 700; }
+    .progress-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 50px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+      border-radius: 50px; transition: width 0.55s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 0 16px rgba(0,194,255,0.45);
+    }
+
+    /* ── Cards de sección ── */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(60px) saturate(130%);
+      -webkit-backdrop-filter: blur(60px) saturate(130%);
+      border-radius: var(--r-2xl); padding: 38px 36px;
+      margin-bottom: 24px; border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.02) inset, 0 30px 70px rgba(0,0,0,0.3);
+      transition: border-color 0.3s;
+    }
+    .card::before {
+      content:''; position:absolute; top:0; left:8%; right:8%; height:1px;
+      background: linear-gradient(90deg, transparent, rgba(0,194,255,0.25) 40%, rgba(0,194,255,0.4) 50%, rgba(0,194,255,0.25) 60%, transparent);
+    }
+    .card:hover { border-color: var(--border-m); }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em;
+      color: var(--txt); margin-bottom: 6px;
+    }
+    .card-sub { font-size: 0.95rem; color: var(--txt2); margin-bottom: 28px; line-height: 1.65; }
+
+    /* ── Grupos de campo ── */
+    .fg { margin-bottom: 24px; }
+    label.lbl { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--txt); }
+    .lbl-hint { font-weight: 400; color: var(--txt3); font-size: 0.85rem; }
+
+    input[type="text"], input[type="email"], input[type="tel"],
+    input[type="url"], input[type="number"], textarea, select {
+      width: 100%; padding: 13px 15px;
+      background: var(--bg-input); color: var(--txt);
+      border: 1.5px solid var(--border-m); border-radius: var(--r-md);
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      transition: all 0.22s; -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--txt3); }
+    input:hover, textarea:hover, select:hover { border-color: var(--border-s); }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--accent);
+      background: var(--bg-input-f);
+      box-shadow: 0 0 0 3px rgba(0,194,255,0.12);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238A9BB5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 15px center; padding-right: 38px;
+      cursor: pointer;
+    }
+    select option { background: #111827; color: var(--txt); }
+
+    /* ── Checkboxes / Radios ── */
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-item {
+      display: flex; align-items: flex-start; padding: 14px 16px;
+      border: 1.5px solid var(--border-m); border-radius: var(--r-md);
+      cursor: pointer; transition: all 0.22s;
+      background: var(--bg-input); color: var(--txt2);
+      user-select: none; -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 0.93rem; gap: 12px;
+    }
+    .opt-item:hover { border-color: rgba(0,194,255,0.3); background: var(--accent-subtle); color: var(--txt); transform: translateX(3px); }
+    .opt-item.sel { border-color: rgba(0,194,255,0.5); background: rgba(0,194,255,0.09); color: var(--txt); box-shadow: 0 0 20px rgba(0,194,255,0.06); }
+    .opt-item input[type="checkbox"], .opt-item input[type="radio"] {
+      width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
+      accent-color: var(--accent); cursor: pointer;
+      border: none; background: transparent; padding: 0;
+    }
+
+    /* ── Cards de paquete ── */
+    .pkg-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media(min-width: 560px) { .pkg-grid { grid-template-columns: 1fr 1fr; } }
+
+    .pkg-card {
+      border: 1.5px solid var(--border-m); border-radius: var(--r-lg);
+      padding: 22px 20px; cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+      background: var(--bg-input); position: relative; overflow: hidden;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .pkg-card:hover { transform: translateY(-4px); border-color: rgba(0,194,255,0.35); box-shadow: 0 18px 45px rgba(0,0,0,0.35), 0 0 40px rgba(0,194,255,0.05); }
+    .pkg-card.sel { border-color: var(--accent); background: rgba(0,194,255,0.08); box-shadow: 0 0 50px rgba(0,194,255,0.1), 0 0 0 1px rgba(0,194,255,0.22); }
+    .pkg-card input[type="radio"] { position: absolute; opacity: 0; }
+
+    .pkg-icon { font-size: 2rem; margin-bottom: 10px; display: block; transition: transform 0.28s; }
+    .pkg-card:hover .pkg-icon { transform: scale(1.15); }
+    .pkg-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--txt); margin-bottom: 4px; }
+    .pkg-price { font-size: 0.82rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .pkg-desc { font-size: 0.85rem; color: var(--txt2); line-height: 1.55; }
+
+    /* ── Info / Warning box ── */
+    .info-box {
+      background: rgba(0,194,255,0.05); border-left: 3px solid var(--accent);
+      padding: 18px 20px; border-radius: var(--r-md); margin-bottom: 22px;
+    }
+    .info-box p { color: var(--txt2); font-size: 0.9rem; line-height: 1.65; margin-bottom: 8px; }
+    .info-box p:last-child { margin-bottom: 0; }
+    .info-box strong { color: var(--txt); font-weight: 600; }
+
+    /* ── Loading ── */
+    .loading-state { text-align: center; padding: 60px 20px; }
+    .spinner {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 3px solid rgba(0,194,255,0.15); border-top-color: var(--accent);
+      animation: spin 0.85s linear infinite; margin: 0 auto 22px;
+      box-shadow: 0 0 24px rgba(0,194,255,0.2);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { color: var(--txt2); font-size: 1rem; font-weight: 500; }
+
+    /* ── Thank you ── */
+    .ty { text-align: center; padding: 56px 20px; }
+    .ty-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .ty h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; color: var(--txt); }
+    .ty p { font-size: 1rem; color: var(--txt2); line-height: 1.75; margin-bottom: 10px; }
+    .cal-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #060C14; padding: 16px 44px; border-radius: 50px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+      margin-top: 32px; letter-spacing: 0.01em;
+      box-shadow: 0 0 40px rgba(0,194,255,0.22), 0 4px 18px rgba(0,0,0,0.4);
+    }
+    .cal-btn:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(0,194,255,0.35), 0 12px 40px rgba(0,0,0,0.5); color: #060C14; }
+
+    .hidden { display: none !important; }
+
+    @media(max-width: 600px) {
+      .wrap { padding: 16px 14px 48px; }
+      .header { padding: 36px 20px 32px; }
+      .card { padding: 26px 20px; }
+      .card-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<div class="grid-bg"></div>
+
+<div class="wrap">
+
+  <!-- ══════════════════════════════════════════════════════════
+       ENCABEZADO / BIENVENIDA
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="header" id="welcome">
+    <div class="header-badge">Sistema activo</div>
+    <div class="logo-placeholder" id="logoBox">LOGO</div>
+    <h1>Solicita tu <span>Cotización</span></h1>
+    <p>
+      Cuéntanos qué necesita tu negocio y diseñaremos la solución exacta para ti.
+      Tómate 5 minutos para responder con detalle — entre más nos cuentes, mejor será la propuesta.
+    </p>
+    <button class="btn" onclick="startForm()" style="max-width:280px;margin:0 auto;">
+      Comenzar
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap hidden" id="progressWrap">
+    <div class="progress-info">
+      <span class="progress-label">Progreso del formulario</span>
+      <span class="progress-pct" id="pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="pBar" style="width:0%"></div></div>
+  </div>
+
+  <form id="theForm">
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECCIÓN 1 — DATOS DE CONTACTO
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="card hidden" id="s1">
+      <div class="card-title">Datos de contacto</div>
+      <p class="card-sub">Para poder comunicarnos contigo y preparar tu propuesta personalizada.</p>
+
+      <div class="fg">
+        <label class="lbl" for="nombre">Nombre completo *</label>
+        <input type="text" id="nombre" name="nombre" required placeholder="Ej: María González">
+      </div>
+      <div class="fg">
+        <label class="lbl" for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="tu@empresa.com">
+      </div>
+      <div class="fg">
+        <label class="lbl" for="whatsapp">WhatsApp * <span class="lbl-hint">(con código de país)</span></label>
+        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+52 55 1234 5678">
+      </div>
+      <div class="fg">
+        <label class="lbl" for="empresa">Nombre de tu empresa o negocio *</label>
+        <input type="text" id="empresa" name="empresa" required placeholder="Mi Empresa SA de CV">
+      </div>
+      <div class="fg">
+        <label class="lbl" for="web">Sitio web o red social * <span class="lbl-hint">(al menos uno)</span></label>
+        <input type="text" id="web" name="web" required placeholder="www.minegocio.com o @minegocio">
+      </div>
+
+      <button type="button" class="btn" onclick="go('s1','s2',12)">
+        Continuar
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECCIÓN 2 — SELECCIÓN DE PAQUETE
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="card hidden" id="s2">
+      <div class="card-title">¿Qué solución necesitas?</div>
+      <p class="card-sub">Selecciona el paquete que mejor describe lo que buscas para tu negocio.</p>
+
+      <div class="pkg-grid">
+        <div class="pkg-card" onclick="selectPkg('automatiza', this)">
+          <input type="radio" name="paquete" value="Automatiza">
+          <span class="pkg-icon">⚡</span>
+          <div class="pkg-name">Automatiza</div>
+          <div class="pkg-price">$1,497/mes · $997 activación</div>
+          <div class="pkg-desc">Agente IA para WhatsApp 24/7. Ideal para cafeterías, tiendas locales y vendedores independientes.</div>
+        </div>
+        <div class="pkg-card" onclick="selectPkg('optimiza', this)">
+          <input type="radio" name="paquete" value="Optimiza">
+          <span class="pkg-icon">🎯</span>
+          <div class="pkg-name">Optimiza</div>
+          <div class="pkg-price">$5,597/mes · $3,997 activación</div>
+          <div class="pkg-desc">Agenda de citas + CRM + Landing page. Ideal para consultorios, clínicas y spas.</div>
+        </div>
+        <div class="pkg-card" onclick="selectPkg('transforma', this)">
+          <input type="radio" name="paquete" value="Transforma">
+          <span class="pkg-icon">🚀</span>
+          <div class="pkg-name">Transforma</div>
+          <div class="pkg-price">$11,597/mes · $5,997 activación</div>
+          <div class="pkg-desc">Integración CRM/ERP + automatizaciones avanzadas. Ideal para hoteles, transporte y PYMEs.</div>
+        </div>
+        <div class="pkg-card" onclick="selectPkg('domina', this)">
+          <input type="radio" name="paquete" value="Domina">
+          <span class="pkg-icon">👑</span>
+          <div class="pkg-name">Domina</div>
+          <div class="pkg-price">$17,997/mes · $12,997 activación</div>
+          <div class="pkg-desc">Voice AI + múltiples agentes simultáneos. Ideal para empresas con alto volumen de llamadas.</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn" onclick="goToPkgRoute()" style="margin-top:28px">
+        Continuar
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECCIÓN 3 — PREGUNTAS DE PAQUETE (dinámicas)
+    ═══════════════════════════════════════════════════════════ -->
+    <div id="pkgRoute"></div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECCIÓN 4 — CONTEXTO GENERAL (compartida)
+    ═══════════════════════════════════════════════════════════ -->
+    <div class="card hidden" id="s4">
+      <div class="card-title">Contexto general</div>
+      <p class="card-sub">Últimas preguntas para armar tu propuesta.</p>
+
+      <div class="fg">
+        <label class="lbl" for="plazo">¿En cuánto tiempo necesitas implementar la solución? *</label>
+        <select id="plazo" name="plazo" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Menos de 1 mes">Menos de 1 mes (urgente)</option>
+          <option value="1-2 meses">1-2 meses</option>
+          <option value="2-3 meses">2-3 meses</option>
+          <option value="Más de 3 meses">Más de 3 meses</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="lbl" for="presupuesto">¿El presupuesto para este proyecto ya está aprobado? *</label>
+        <select id="presupuesto" name="presupuesto" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Sí, ya está aprobado">Sí, ya está aprobado</option>
+          <option value="En evaluación">Está en evaluación/proceso de aprobación</option>
+          <option value="Yo decido el presupuesto">Yo soy quien decide el presupuesto</option>
+          <option value="Aún no, lo presentaré a dirección">Aún no, lo presentaré a dirección</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="lbl" for="expectativas">¿Cuál sería el resultado ideal para tu negocio? * <span class="lbl-hint">(¿Cómo medirías el éxito?)</span></label>
+        <textarea id="expectativas" name="expectativas" required placeholder='Ej: "Atender el doble de clientes sin contratar más personal", "Reducir 60% el tiempo de respuesta", "Aumentar 30% las citas agendadas"...'></textarea>
+      </div>
+      <div class="fg">
+        <label class="lbl" for="comentarios">¿Algo más que quieras contarnos? <span class="lbl-hint">(Opcional)</span></label>
+        <textarea id="comentarios" name="comentarios" placeholder="Cualquier detalle adicional que consideres importante..."></textarea>
+      </div>
+
+      <button type="button" class="btn" onclick="submitForm()">
+        Enviar solicitud
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5M5.83334 8.33334L10 12.5L14.1667 8.33334M10 12.5V2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div class="card hidden" id="sLoading">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Enviando tu solicitud...</p>
+      </div>
+    </div>
+
+    <!-- Thank you -->
+    <div class="card hidden" id="sThanks">
+      <div class="ty">
+        <span class="ty-icon">🎉</span>
+        <h2>¡Solicitud recibida!</h2>
+        <p>Hemos registrado tu información y la estamos revisando con detalle.</p>
+        <p>En las próximas <strong>24-48 horas</strong> te contactaremos por WhatsApp para afinar detalles y confirmar tu sesión estratégica.</p>
+        <p>También puedes agendar directamente ahora mismo:</p>
+        <a class="cal-btn" href="#" id="calLink" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 7V3M16 7V3M7 11H17M5 21H19C20.1046 21 21 20.1046 21 19V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V19C3 20.1046 3.89543 21 5 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Agendar sesión estratégica
+        </a>
+      </div>
+    </div>
+
+  </form>
+</div><!-- /wrap -->
+
+<script>
+/* ================================================================
+   ██████████████████████████████████████████████████████████████
+   ██                                                          ██
+   ██   BLOQUE DE CONFIGURACIÓN — SOLO EDITA ESTA SECCIÓN     ██
+   ██                                                          ██
+   ██████████████████████████████████████████████████████████████
+
+   Instrucciones rápidas:
+   1. EMAILJS:
+      - Ve a https://emailjs.com → crea cuenta
+      - Crea un "Email Service" conectando tu Gmail → copia el Service ID
+      - Crea un "Email Template" con UNA sola variable: {{{html_body}}}
+        (triple llave para que EmailJS no escape el HTML)
+      - Copia el Template ID y el Public Key
+
+   2. GOOGLE APPS SCRIPT:
+      - Abre tu Google Sheet con el ID de abajo
+      - Ve a Extensiones → Apps Script → pega el código del script
+        que está al final de este archivo (en los comentarios)
+      - Despliega como "Aplicación web" → "Cualquier usuario"
+      - Copia la URL del despliegue aquí abajo
+
+   3. LOGO: reemplaza CONFIG.logoUrl con la URL real de tu logo
+================================================================ */
+
+const CONFIG = {
+  // ── EmailJS ──────────────────────────────────────────
+  emailjs_public_key:  'TMI0rEIG1FGkVjqoJ',
+  emailjs_service_id:  'service_2rmudhl',
+  emailjs_template_id: 'template_y923vnc',   // ← único dato pendiente
+
+  // ── Google Apps Script Web App URL ───────────────────
+  apps_script_url: 'https://script.google.com/macros/s/AKfycbzXhQtJI3MMf_Zk764JfEFqoT5l9cd97IptljxsUHt4mysPpK9Cd0HhipFQA6tmJKnJuQ/exec',  // ← pégala al desplegar
+
+  // ── Destino del correo ────────────────────────────────
+  email_destino: 'devanglux@gmail.com',
+
+  // ── Calendario (thank you page) ───────────────────────
+  calendario_url: 'https://calendly.com/adolfoarroyoai/30min',
+
+  // ── Branding ──────────────────────────────────────────
+  nombre_negocio: 'GADOCAVIAGX',
+  logoUrl: '',   // ← URL del logo real (dejar vacío = texto GADOCAVIAGX)
+};
+
+/* ================================================================
+   FIN DEL BLOQUE DE CONFIGURACIÓN
+================================================================ */
+
+// Inicializar EmailJS
+emailjs.init(CONFIG.emailjs_public_key);
+
+// Aplicar config dinámica al DOM
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('calLink').href = CONFIG.calendario_url;
+  const lb = document.getElementById('logoBox');
+  if (CONFIG.logoUrl) {
+    lb.innerHTML = `<img src="${CONFIG.logoUrl}" alt="Logo" style="max-width:100%;max-height:100%;object-fit:contain;">`;
+  } else {
+    lb.textContent = CONFIG.nombre_negocio;
+    lb.style.fontSize = '0.65rem';
+    lb.style.letterSpacing = '0.03em';
+  }
+  document.title = `Solicitud de Cotización — ${CONFIG.nombre_negocio}`;
+});
+
+/* ================================================================
+   ESTADO GLOBAL
+================================================================ */
+// Timestamp en hora de Cancún (UTC-5, sin horario de verano)
+const _ahora = new Date();
+const _cancun = new Date(_ahora.toLocaleString('en-US', { timeZone: 'America/Cancun' }));
+let formData = { timestamp: _ahora.toISOString(), timestamp_cancun: _cancun.toLocaleString('es-MX', { dateStyle: 'full', timeStyle: 'medium' }) };
+let selectedPkg  = '';
+
+/* ================================================================
+   UTILIDADES
+================================================================ */
+function setProgress(p) {
+  document.getElementById('pBar').style.width = p + '%';
+  document.getElementById('pct').textContent  = p + '%';
+}
+
+function saveSection(sectionId) {
+  const sec = document.getElementById(sectionId);
+  if (!sec) return;
+  sec.querySelectorAll('input,select,textarea').forEach(el => {
+    if (el.type === 'checkbox') {
+      if (!formData[el.name]) formData[el.name] = [];
+      if (el.checked && !formData[el.name].includes(el.value)) formData[el.name].push(el.value);
+    } else if (el.type === 'radio') {
+      if (el.checked) formData[el.name] = el.value;
+    } else if (el.value.trim()) {
+      formData[el.name] = el.value.trim();
+    }
+  });
+}
+
+function validate(sectionId) {
+  const sec = document.getElementById(sectionId);
+  if (!sec) return true;
+  let ok = true;
+  sec.querySelectorAll('[required]').forEach(el => {
+    if (el.type === 'radio' || el.type === 'checkbox') return; // handled separately
+    if (!el.value.trim()) { el.style.borderColor = 'var(--red)'; ok = false; }
+    else el.style.borderColor = '';
+  });
+  return ok;
+}
+
+function show(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.remove('hidden'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+function hide(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
+
+function go(from, to, pct) {
+  if (!validate(from)) { alert('Por favor completa todos los campos obligatorios (*)'); return; }
+  saveSection(from);
+  hide(from);
+  show(to);
+  setProgress(pct);
+}
+
+/* ================================================================
+   INICIO
+================================================================ */
+function startForm() {
+  hide('welcome');
+  show('progressWrap');
+  show('s1');
+  setProgress(5);
+  document.getElementById('progressWrap').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ================================================================
+   SELECCIÓN DE PAQUETE
+================================================================ */
+function selectPkg(pkg, cardEl) {
+  document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('sel'));
+  cardEl.classList.add('sel');
+  cardEl.querySelector('input[type="radio"]').checked = true;
+  selectedPkg = pkg;
+}
+
+function goToPkgRoute() {
+  if (!selectedPkg) { alert('Por favor selecciona un paquete'); return; }
+  saveSection('s2');
+  hide('s2');
+  document.getElementById('pkgRoute').innerHTML = buildRoute(selectedPkg);
+  show('s3_' + selectedPkg);
+  setProgress(30);
+}
+
+/* ================================================================
+   RUTAS DINÁMICAS POR PAQUETE
+================================================================ */
+function buildRoute(pkg) {
+  const base = `
+    <div class="fg">
+      <label class="lbl" for="giro">¿A qué se dedica tu negocio? *</label>
+      <input type="text" id="giro" name="giro" required placeholder="Ej: Clínica dental, tienda de ropa, restaurante...">
+    </div>
+    <div class="fg">
+      <label class="lbl" for="consultas_mes">¿Cuántas consultas o mensajes de clientes recibes al mes? *</label>
+      <select id="consultas_mes" name="consultas_mes" required>
+        <option value="">Selecciona una opción</option>
+        <option value="Menos de 100">Menos de 100</option>
+        <option value="100 - 500">100 - 500</option>
+        <option value="500 - 1,000">500 - 1,000</option>
+        <option value="1,000 - 3,000">1,000 - 3,000</option>
+        <option value="Más de 3,000">Más de 3,000</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="lbl" for="horario">¿Cuál es tu horario de atención actual? *</label>
+      <input type="text" id="horario" name="horario" required placeholder="Ej: Lun-Vie 9am-6pm, Sáb 10am-2pm">
+    </div>`;
+
+  const optimizaFields = `
+    <div class="fg">
+      <label class="lbl" for="tipo_citas">¿Qué tipo de citas o servicios agenda tu negocio? *</label>
+      <input type="text" id="tipo_citas" name="tipo_citas" required placeholder="Ej: Consultas médicas, tratamientos estéticos, asesorías...">
+    </div>
+    <div class="fg">
+      <label class="lbl" for="agenda_actual">¿Qué sistema usas actualmente para agendar citas? *</label>
+      <select id="agenda_actual" name="agenda_actual" required>
+        <option value="">Selecciona una opción</option>
+        <option value="WhatsApp / teléfono manual">WhatsApp / teléfono (manual)</option>
+        <option value="Google Calendar">Google Calendar</option>
+        <option value="Software especializado">Software especializado</option>
+        <option value="Sin sistema, es desorganizado">Sin sistema definido</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="lbl" for="crm_actual">¿Utilizas algún CRM actualmente? *</label>
+      <select id="crm_actual" name="crm_actual" required>
+        <option value="">Selecciona una opción</option>
+        <option value="No tengo CRM">No tengo CRM</option>
+        <option value="HubSpot">HubSpot</option>
+        <option value="Salesforce">Salesforce</option>
+        <option value="Zoho CRM">Zoho CRM</option>
+        <option value="Otro CRM">Otro CRM</option>
+      </select>
+    </div>`;
+
+  const transformaFields = `
+    <div class="fg">
+      <label class="lbl" for="crm_erp">¿Qué CRM o ERP tienes actualmente? * <span class="lbl-hint">(nombre exacto)</span></label>
+      <input type="text" id="crm_erp" name="crm_erp" required placeholder="Ej: SAP B1, Salesforce, HubSpot Enterprise, Odoo...">
+    </div>
+    <div class="fg">
+      <label class="lbl" for="num_flujos">¿Cuántos flujos de conversación diferentes necesitas? *</label>
+      <select id="num_flujos" name="num_flujos" required>
+        <option value="">Selecciona una opción</option>
+        <option value="1-3 flujos">1-3 flujos</option>
+        <option value="4-8 flujos">4-8 flujos</option>
+        <option value="Más de 8 flujos">Más de 8 flujos</option>
+        <option value="No lo sé aún">No lo sé aún</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="lbl" for="tipo_integraciones">¿Qué integraciones necesitas principalmente? *</label>
+      <textarea id="tipo_integraciones" name="tipo_integraciones" required placeholder="Ej: Consulta de inventario en tiempo real, base de datos de reservas, sistema de facturación..."></textarea>
+    </div>`;
+
+  const dominaFields = `
+    <div class="fg">
+      <label class="lbl" for="llamadas_mes">¿Cuántas llamadas telefónicas recibe tu empresa al mes? *</label>
+      <select id="llamadas_mes" name="llamadas_mes" required>
+        <option value="">Selecciona una opción</option>
+        <option value="Menos de 200">Menos de 200</option>
+        <option value="200 - 1,000">200 - 1,000</option>
+        <option value="1,000 - 5,000">1,000 - 5,000</option>
+        <option value="Más de 5,000">Más de 5,000</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="lbl" for="num_agentes">¿Cuántos agentes simultáneos necesitas? *</label>
+      <select id="num_agentes" name="num_agentes" required>
+        <option value="">Selecciona una opción</option>
+        <option value="1 agente">1 agente</option>
+        <option value="2-5 agentes">2-5 agentes</option>
+        <option value="6-10 agentes">6-10 agentes</option>
+        <option value="Más de 10 agentes">Más de 10 agentes</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="lbl" for="capacitar_equipo">¿Tu equipo necesita capacitación para operar la plataforma? *</label>
+      <select id="capacitar_equipo" name="capacitar_equipo" required>
+        <option value="">Selecciona una opción</option>
+        <option value="Sí, capacitación completa al equipo">Sí, capacitación completa al equipo</option>
+        <option value="Solo los líderes">Solo los líderes del área</option>
+        <option value="No es necesario">No es necesario, el equipo es técnico</option>
+      </select>
+    </div>`;
+
+  const routeMap = {
+    automatiza: { label: 'Automatiza', icon: '⚡', extraFields: '', nextPct: 55 },
+    optimiza:   { label: 'Optimiza',   icon: '🎯', extraFields: optimizaFields,   nextPct: 55 },
+    transforma: { label: 'Transforma', icon: '🚀', extraFields: transformaFields, nextPct: 55 },
+    domina:     { label: 'Domina',     icon: '👑', extraFields: dominaFields,      nextPct: 55 },
+  };
+  const r = routeMap[pkg];
+
+  return `
+    <div class="card" id="s3_${pkg}">
+      <div class="card-title">${r.icon} Paquete ${r.label} — Cuéntanos más</div>
+      <p class="card-sub">Estas preguntas nos permiten armar una propuesta ajustada a tu realidad.</p>
+      ${base}
+      ${r.extraFields}
+      <button type="button" class="btn" onclick="goFromPkg('s3_${pkg}', ${r.nextPct})">
+        Continuar
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>`;
+}
+
+function goFromPkg(sectionId, pct) {
+  if (!validate(sectionId)) { alert('Por favor completa todos los campos obligatorios (*)'); return; }
+  saveSection(sectionId);
+  hide(sectionId);
+  show('s4');
+  setProgress(pct);
+}
+
+/* ================================================================
+   ENVÍO FINAL
+================================================================ */
+async function submitForm() {
+  if (!validate('s4')) { alert('Por favor completa todos los campos obligatorios (*)'); return; }
+  saveSection('s4');
+  hide('s4');
+  show('sLoading');
+  setProgress(90);
+
+  try {
+    await Promise.all([
+      sendToSheets(formData),
+      sendEmail(formData)
+    ]);
+    hide('sLoading');
+    show('sThanks');
+    setProgress(100);
+  } catch (err) {
+    console.error('Error al enviar:', err);
+    alert('Hubo un problema al enviar tu solicitud. Por favor intenta de nuevo o contáctanos por WhatsApp.');
+    hide('sLoading');
+    show('s4');
+    setProgress(75);
+  }
+}
+
+/* ── Google Sheets vía Apps Script ── */
+async function sendToSheets(data) {
+  if (!CONFIG.apps_script_url || CONFIG.apps_script_url.includes('REEMPLAZA')) {
+    console.warn('Apps Script URL no configurada — omitiendo registro en Sheets');
+    return;
+  }
+  const payload = {
+    timestamp:  data.timestamp_cancun || new Date(data.timestamp).toLocaleString('es-MX', { timeZone: 'America/Cancun', dateStyle:'full', timeStyle:'medium' }),
+    nombre:     data.nombre     || '',
+    email:      data.email      || '',
+    whatsapp:   data.whatsapp   || '',
+    empresa:    data.empresa    || '',
+    web:        data.web        || '',
+    paquete:    data.paquete    || '',
+    plazo:      data.plazo      || '',
+    presupuesto:data.presupuesto|| '',
+    expectativas:data.expectativas||'',
+    comentarios:data.comentarios||''
+  };
+  await fetch(CONFIG.apps_script_url, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+}
+
+/* ── EmailJS ── */
+async function sendEmail(data) {
+  if (CONFIG.emailjs_template_id.includes('REEMPLAZA')) {
+    console.warn('Template ID de EmailJS no configurado — omitiendo correo');
+    return;
+  }
+
+  // Campos extra según paquete (solo los que aplican)
+  const extras = [
+    data.giro            ? `Giro del negocio: ${data.giro}` : '',
+    data.consultas_mes   ? `Consultas al mes: ${data.consultas_mes}` : '',
+    data.horario         ? `Horario de atención: ${data.horario}` : '',
+    data.tipo_citas      ? `Tipo de citas: ${data.tipo_citas}` : '',
+    data.agenda_actual   ? `Sistema de agenda actual: ${data.agenda_actual}` : '',
+    data.crm_actual      ? `CRM actual: ${data.crm_actual}` : '',
+    data.crm_erp         ? `CRM / ERP: ${data.crm_erp}` : '',
+    data.num_flujos      ? `Flujos de conversación: ${data.num_flujos}` : '',
+    data.tipo_integraciones ? `Integraciones requeridas: ${data.tipo_integraciones}` : '',
+    data.llamadas_mes    ? `Llamadas al mes: ${data.llamadas_mes}` : '',
+    data.num_agentes     ? `Agentes simultáneos: ${data.num_agentes}` : '',
+    data.capacitar_equipo? `Capacitación del equipo: ${data.capacitar_equipo}` : '',
+  ].filter(Boolean).join('\n');
+
+  await emailjs.send(CONFIG.emailjs_service_id, CONFIG.emailjs_template_id, {
+    to_email:     CONFIG.email_destino,
+    negocio:      CONFIG.nombre_negocio,
+    subject:      `Nueva cotización [${data.paquete || 'Sin paquete'}] — ${data.nombre || 'Sin nombre'} · ${CONFIG.nombre_negocio}`,
+    paquete:      data.paquete      || 'No seleccionado',
+    nombre:       data.nombre       || '',
+    email:        data.email        || '',
+    whatsapp:     data.whatsapp     || '',
+    empresa:      data.empresa      || '',
+    web:          data.web          || '',
+    detalles:     extras            || 'N/A',
+    plazo:        data.plazo        || '',
+    presupuesto:  data.presupuesto  || '',
+    expectativas: data.expectativas || '',
+    comentarios:  data.comentarios  || 'Sin comentarios adicionales',
+    timestamp:    data.timestamp_cancun || new Date(data.timestamp).toLocaleString('es-MX', { timeZone: 'America/Cancun', dateStyle:'full', timeStyle:'medium' }),
+  });
+}
+
+/* ── Genera el HTML del correo ── */
+function buildEmailHTML(d) {
+  const pqColor = {
+    'Automatiza': '#00C2FF',
+    'Optimiza':   '#10D98A',
+    'Transforma': '#FFCA28',
+    'Domina':     '#FF7043',
+  };
+  const color = pqColor[d.paquete] || '#00C2FF';
+
+  const row = (label, value) => value ? `
+    <tr>
+      <td style="padding:10px 14px;border-bottom:1px solid #1E2A3A;color:#8A9BB5;font-size:13px;width:38%;vertical-align:top;">${label}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #1E2A3A;color:#EEF2F8;font-size:13px;vertical-align:top;">${value}</td>
+    </tr>` : '';
+
+  const pkgSection = (title, fields) => `
+    <div style="margin-bottom:24px;">
+      <h3 style="font-family:'Syne',Arial,sans-serif;color:${color};font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px;">${title}</h3>
+      <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#0D1724;border-radius:10px;overflow:hidden;border:1px solid #1E2A3A;">
+        <tbody>${fields}</tbody>
+      </table>
+    </div>`;
+
+  const contacto = row('Nombre', d.nombre) + row('Email', d.email) + row('WhatsApp', d.whatsapp) + row('Empresa', d.empresa) + row('Web / Red social', d.web);
+  const proyecto = row('Giro del negocio', d.giro) + row('Consultas al mes', d.consultas_mes) + row('Horario de atención', d.horario)
+    + (d.tipo_citas         ? row('Tipo de citas', d.tipo_citas) : '')
+    + (d.agenda_actual      ? row('Sistema de agenda', d.agenda_actual) : '')
+    + (d.crm_actual         ? row('CRM actual', d.crm_actual) : '')
+    + (d.crm_erp            ? row('CRM / ERP', d.crm_erp) : '')
+    + (d.num_flujos         ? row('Flujos de conversación', d.num_flujos) : '')
+    + (d.tipo_integraciones ? row('Integraciones requeridas', d.tipo_integraciones) : '')
+    + (d.llamadas_mes       ? row('Llamadas al mes', d.llamadas_mes) : '')
+    + (d.num_agentes        ? row('Agentes simultáneos', d.num_agentes) : '')
+    + (d.capacitar_equipo   ? row('Capacitación del equipo', d.capacitar_equipo) : '');
+  const cierre = row('Plazo de implementación', d.plazo) + row('Estado del presupuesto', d.presupuesto) + row('Expectativas de éxito', d.expectativas) + (d.comentarios ? row('Comentarios adicionales', d.comentarios) : '');
+
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#060C14;font-family:'DM Sans',Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table width="620" cellpadding="0" cellspacing="0" style="max-width:620px;width:100%;">
+
+        <!-- Header -->
+        <tr><td style="background:linear-gradient(135deg,#0D1724,#111E30);border-radius:16px 16px 0 0;padding:36px 36px 28px;border:1px solid #1E2A3A;border-bottom:none;text-align:center;">
+          <div style="display:inline-block;background:rgba(0,194,255,0.08);border:1px solid rgba(0,194,255,0.2);border-radius:50px;padding:5px 18px;font-size:11px;color:${color};letter-spacing:0.1em;text-transform:uppercase;font-weight:700;margin-bottom:18px;">Nueva solicitud de cotización</div>
+          <h1 style="font-family:'Syne',Arial,sans-serif;font-size:26px;font-weight:800;color:#EEF2F8;margin:0 0 6px;letter-spacing:-0.03em;">${CONFIG.nombre_negocio}</h1>
+          <p style="color:#8A9BB5;font-size:13px;margin:0;">Agentes de IA · Automatización · Soluciones Digitales</p>
+          <div style="margin-top:22px;display:inline-block;background:${color}22;border:1.5px solid ${color}55;border-radius:10px;padding:12px 24px;">
+            <span style="font-family:'Syne',Arial,sans-serif;font-size:20px;font-weight:800;color:${color};">Paquete ${d.paquete || 'No seleccionado'}</span>
+          </div>
+        </td></tr>
+
+        <!-- Body -->
+        <tr><td style="background:#0A1120;padding:28px 36px 32px;border:1px solid #1E2A3A;border-top:none;border-bottom:none;">
+
+          ${pkgSection('Información de contacto', contacto)}
+          ${pkgSection('Detalles del proyecto', proyecto)}
+          ${pkgSection('Contexto y expectativas', cierre)}
+
+          <!-- Timestamp -->
+          <p style="text-align:center;color:#4E5F78;font-size:11px;margin:8px 0 0;">
+            Recibido: ${new Date(d.timestamp).toLocaleString('es-MX', { timeZone: 'America/Cancun', dateStyle:'full', timeStyle:'medium' })} (hora Cancún)
+          </p>
+
+        </td></tr>
+
+        <!-- Footer -->
+        <tr><td style="background:#070D1A;border:1px solid #1E2A3A;border-top:none;border-radius:0 0 16px 16px;padding:22px 36px;text-align:center;">
+          <p style="color:#4E5F78;font-size:11px;margin:0;">${CONFIG.nombre_negocio} · Formulario de cotización automatizado</p>
+        </td></tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
+/* ================================================================
+   CHECKBOX HELPER
+================================================================ */
+function toggleCb(el) {
+  const cb = el.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  el.classList.toggle('sel', cb.checked);
+}
+</script>
+
+<!--
+================================================================
+CÓDIGO PARA GOOGLE APPS SCRIPT
+================================================================
+Pasos:
+1. Abre tu Google Sheet: https://docs.google.com/spreadsheets/d/1FFYNKni-oR39cZ2ayC0gfuXuh0zrCWcIQcCnl_wk43s
+2. Menú → Extensiones → Apps Script
+3. Borra el código existente y pega el siguiente:
+4. Guarda (Ctrl+S) con nombre "GADOCAVIAGX_Form"
+5. Haz clic en "Implementar" → "Nueva implementación"
+   - Tipo: Aplicación web
+   - Ejecutar como: Yo (tu cuenta Google)
+   - Quién tiene acceso: Cualquier usuario
+6. Autoriza los permisos
+7. Copia la URL del despliegue y pégala en CONFIG.apps_script_url arriba
+
+--- CÓDIGO A PEGAR EN APPS SCRIPT ---
+
+function doPost(e) {
+  try {
+    const data   = JSON.parse(e.postData.contents);
+    const sheet  = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const headers = [
+      'Timestamp','Nombre','Email','WhatsApp','Empresa','Web/Red Social',
+      'Paquete','Plazo','Presupuesto','Expectativas','Comentarios'
+    ];
+
+    // Crear encabezados si la hoja está vacía
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(headers);
+      sheet.getRange(1, 1, 1, headers.length)
+           .setFontWeight('bold')
+           .setBackground('#0A1120')
+           .setFontColor('#00C2FF');
+      sheet.setFrozenRows(1);
+    }
+
+    sheet.appendRow([
+      data.timestamp   || new Date().toISOString(),
+      data.nombre      || '',
+      data.email       || '',
+      data.whatsapp    || '',
+      data.empresa     || '',
+      data.web         || '',
+      data.paquete     || '',
+      data.plazo       || '',
+      data.presupuesto || '',
+      data.expectativas|| '',
+      data.comentarios || ''
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch(err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+--- FIN DEL CÓDIGO DE APPS SCRIPT ---
+================================================================
+-->
+
+</body>
+</html>
